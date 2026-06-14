@@ -1,33 +1,33 @@
 const { contextBridge, ipcRenderer, webUtils } = require('electron')
 
-contextBridge.exposeInMainWorld('hermesDesktop', {
-  getConnection: profile => ipcRenderer.invoke('hermes:connection', profile),
-  revalidateConnection: () => ipcRenderer.invoke('hermes:connection:revalidate'),
-  touchBackend: profile => ipcRenderer.invoke('hermes:backend:touch', profile),
-  getGatewayWsUrl: profile => ipcRenderer.invoke('hermes:gateway:ws-url', profile),
-  openSessionWindow: (sessionId, opts) => ipcRenderer.invoke('hermes:window:openSession', sessionId, opts),
-  getBootProgress: () => ipcRenderer.invoke('hermes:boot-progress:get'),
-  getConnectionConfig: profile => ipcRenderer.invoke('hermes:connection-config:get', profile),
-  saveConnectionConfig: payload => ipcRenderer.invoke('hermes:connection-config:save', payload),
-  applyConnectionConfig: payload => ipcRenderer.invoke('hermes:connection-config:apply', payload),
-  testConnectionConfig: payload => ipcRenderer.invoke('hermes:connection-config:test', payload),
-  probeConnectionConfig: remoteUrl => ipcRenderer.invoke('hermes:connection-config:probe', remoteUrl),
-  oauthLoginConnectionConfig: remoteUrl => ipcRenderer.invoke('hermes:connection-config:oauth-login', remoteUrl),
-  oauthLogoutConnectionConfig: remoteUrl => ipcRenderer.invoke('hermes:connection-config:oauth-logout', remoteUrl),
+contextBridge.exposeInMainWorld('daedalusDesktop', {
+  getConnection: profile => ipcRenderer.invoke('daedalus:connection', profile),
+  revalidateConnection: () => ipcRenderer.invoke('daedalus:connection:revalidate'),
+  touchBackend: profile => ipcRenderer.invoke('daedalus:backend:touch', profile),
+  getGatewayWsUrl: profile => ipcRenderer.invoke('daedalus:gateway:ws-url', profile),
+  openSessionWindow: (sessionId, opts) => ipcRenderer.invoke('daedalus:window:openSession', sessionId, opts),
+  getBootProgress: () => ipcRenderer.invoke('daedalus:boot-progress:get'),
+  getConnectionConfig: profile => ipcRenderer.invoke('daedalus:connection-config:get', profile),
+  saveConnectionConfig: payload => ipcRenderer.invoke('daedalus:connection-config:save', payload),
+  applyConnectionConfig: payload => ipcRenderer.invoke('daedalus:connection-config:apply', payload),
+  testConnectionConfig: payload => ipcRenderer.invoke('daedalus:connection-config:test', payload),
+  probeConnectionConfig: remoteUrl => ipcRenderer.invoke('daedalus:connection-config:probe', remoteUrl),
+  oauthLoginConnectionConfig: remoteUrl => ipcRenderer.invoke('daedalus:connection-config:oauth-login', remoteUrl),
+  oauthLogoutConnectionConfig: remoteUrl => ipcRenderer.invoke('daedalus:connection-config:oauth-logout', remoteUrl),
   profile: {
-    get: () => ipcRenderer.invoke('hermes:profile:get'),
-    set: name => ipcRenderer.invoke('hermes:profile:set', name)
+    get: () => ipcRenderer.invoke('daedalus:profile:get'),
+    set: name => ipcRenderer.invoke('daedalus:profile:set', name)
   },
-  api: request => ipcRenderer.invoke('hermes:api', request),
-  notify: payload => ipcRenderer.invoke('hermes:notify', payload),
-  requestMicrophoneAccess: () => ipcRenderer.invoke('hermes:requestMicrophoneAccess'),
-  readFileDataUrl: filePath => ipcRenderer.invoke('hermes:readFileDataUrl', filePath),
-  readFileText: filePath => ipcRenderer.invoke('hermes:readFileText', filePath),
-  selectPaths: options => ipcRenderer.invoke('hermes:selectPaths', options),
-  writeClipboard: text => ipcRenderer.invoke('hermes:writeClipboard', text),
-  saveImageFromUrl: url => ipcRenderer.invoke('hermes:saveImageFromUrl', url),
-  saveImageBuffer: (data, ext) => ipcRenderer.invoke('hermes:saveImageBuffer', { data, ext }),
-  saveClipboardImage: () => ipcRenderer.invoke('hermes:saveClipboardImage'),
+  api: request => ipcRenderer.invoke('daedalus:api', request),
+  notify: payload => ipcRenderer.invoke('daedalus:notify', payload),
+  requestMicrophoneAccess: () => ipcRenderer.invoke('daedalus:requestMicrophoneAccess'),
+  readFileDataUrl: filePath => ipcRenderer.invoke('daedalus:readFileDataUrl', filePath),
+  readFileText: filePath => ipcRenderer.invoke('daedalus:readFileText', filePath),
+  selectPaths: options => ipcRenderer.invoke('daedalus:selectPaths', options),
+  writeClipboard: text => ipcRenderer.invoke('daedalus:writeClipboard', text),
+  saveImageFromUrl: url => ipcRenderer.invoke('daedalus:saveImageFromUrl', url),
+  saveImageBuffer: (data, ext) => ipcRenderer.invoke('daedalus:saveImageBuffer', { data, ext }),
+  saveClipboardImage: () => ipcRenderer.invoke('daedalus:saveClipboardImage'),
   getPathForFile: file => {
     try {
       return webUtils.getPathForFile(file) || ''
@@ -35,39 +35,39 @@ contextBridge.exposeInMainWorld('hermesDesktop', {
       return ''
     }
   },
-  normalizePreviewTarget: (target, baseDir) => ipcRenderer.invoke('hermes:normalizePreviewTarget', target, baseDir),
-  watchPreviewFile: url => ipcRenderer.invoke('hermes:watchPreviewFile', url),
-  stopPreviewFileWatch: id => ipcRenderer.invoke('hermes:stopPreviewFileWatch', id),
-  setTitleBarTheme: payload => ipcRenderer.send('hermes:titlebar-theme', payload),
-  setNativeTheme: mode => ipcRenderer.send('hermes:native-theme', mode),
-  setTranslucency: payload => ipcRenderer.send('hermes:translucency', payload),
-  setPreviewShortcutActive: active => ipcRenderer.send('hermes:previewShortcutActive', Boolean(active)),
-  openExternal: url => ipcRenderer.invoke('hermes:openExternal', url),
-  fetchLinkTitle: url => ipcRenderer.invoke('hermes:fetchLinkTitle', url),
-  sanitizeWorkspaceCwd: cwd => ipcRenderer.invoke('hermes:workspace:sanitize', cwd),
+  normalizePreviewTarget: (target, baseDir) => ipcRenderer.invoke('daedalus:normalizePreviewTarget', target, baseDir),
+  watchPreviewFile: url => ipcRenderer.invoke('daedalus:watchPreviewFile', url),
+  stopPreviewFileWatch: id => ipcRenderer.invoke('daedalus:stopPreviewFileWatch', id),
+  setTitleBarTheme: payload => ipcRenderer.send('daedalus:titlebar-theme', payload),
+  setNativeTheme: mode => ipcRenderer.send('daedalus:native-theme', mode),
+  setTranslucency: payload => ipcRenderer.send('daedalus:translucency', payload),
+  setPreviewShortcutActive: active => ipcRenderer.send('daedalus:previewShortcutActive', Boolean(active)),
+  openExternal: url => ipcRenderer.invoke('daedalus:openExternal', url),
+  fetchLinkTitle: url => ipcRenderer.invoke('daedalus:fetchLinkTitle', url),
+  sanitizeWorkspaceCwd: cwd => ipcRenderer.invoke('daedalus:workspace:sanitize', cwd),
   settings: {
-    getDefaultProjectDir: () => ipcRenderer.invoke('hermes:setting:defaultProjectDir:get'),
-    setDefaultProjectDir: dir => ipcRenderer.invoke('hermes:setting:defaultProjectDir:set', dir),
-    pickDefaultProjectDir: () => ipcRenderer.invoke('hermes:setting:defaultProjectDir:pick')
+    getDefaultProjectDir: () => ipcRenderer.invoke('daedalus:setting:defaultProjectDir:get'),
+    setDefaultProjectDir: dir => ipcRenderer.invoke('daedalus:setting:defaultProjectDir:set', dir),
+    pickDefaultProjectDir: () => ipcRenderer.invoke('daedalus:setting:defaultProjectDir:pick')
   },
-  revealLogs: () => ipcRenderer.invoke('hermes:logs:reveal'),
-  getRecentLogs: () => ipcRenderer.invoke('hermes:logs:recent'),
-  readDir: dirPath => ipcRenderer.invoke('hermes:fs:readDir', dirPath),
-  gitRoot: startPath => ipcRenderer.invoke('hermes:fs:gitRoot', startPath),
-  worktrees: cwds => ipcRenderer.invoke('hermes:fs:worktrees', cwds),
+  revealLogs: () => ipcRenderer.invoke('daedalus:logs:reveal'),
+  getRecentLogs: () => ipcRenderer.invoke('daedalus:logs:recent'),
+  readDir: dirPath => ipcRenderer.invoke('daedalus:fs:readDir', dirPath),
+  gitRoot: startPath => ipcRenderer.invoke('daedalus:fs:gitRoot', startPath),
+  worktrees: cwds => ipcRenderer.invoke('daedalus:fs:worktrees', cwds),
   terminal: {
-    dispose: id => ipcRenderer.invoke('hermes:terminal:dispose', id),
-    resize: (id, size) => ipcRenderer.invoke('hermes:terminal:resize', id, size),
-    start: options => ipcRenderer.invoke('hermes:terminal:start', options),
-    write: (id, data) => ipcRenderer.invoke('hermes:terminal:write', id, data),
+    dispose: id => ipcRenderer.invoke('daedalus:terminal:dispose', id),
+    resize: (id, size) => ipcRenderer.invoke('daedalus:terminal:resize', id, size),
+    start: options => ipcRenderer.invoke('daedalus:terminal:start', options),
+    write: (id, data) => ipcRenderer.invoke('daedalus:terminal:write', id, data),
     onData: (id, callback) => {
-      const channel = `hermes:terminal:${id}:data`
+      const channel = `daedalus:terminal:${id}:data`
       const listener = (_event, payload) => callback(payload)
       ipcRenderer.on(channel, listener)
       return () => ipcRenderer.removeListener(channel, listener)
     },
     onExit: (id, callback) => {
-      const channel = `hermes:terminal:${id}:exit`
+      const channel = `daedalus:terminal:${id}:exit`
       const listener = (_event, payload) => callback(payload)
       ipcRenderer.on(channel, listener)
       return () => ipcRenderer.removeListener(channel, listener)
@@ -75,87 +75,87 @@ contextBridge.exposeInMainWorld('hermesDesktop', {
   },
   onClosePreviewRequested: callback => {
     const listener = () => callback()
-    ipcRenderer.on('hermes:close-preview-requested', listener)
-    return () => ipcRenderer.removeListener('hermes:close-preview-requested', listener)
+    ipcRenderer.on('daedalus:close-preview-requested', listener)
+    return () => ipcRenderer.removeListener('daedalus:close-preview-requested', listener)
   },
   onOpenUpdatesRequested: callback => {
     const listener = () => callback()
-    ipcRenderer.on('hermes:open-updates', listener)
-    return () => ipcRenderer.removeListener('hermes:open-updates', listener)
+    ipcRenderer.on('daedalus:open-updates', listener)
+    return () => ipcRenderer.removeListener('daedalus:open-updates', listener)
   },
   onDeepLink: callback => {
     const listener = (_event, payload) => callback(payload)
-    ipcRenderer.on('hermes:deep-link', listener)
-    return () => ipcRenderer.removeListener('hermes:deep-link', listener)
+    ipcRenderer.on('daedalus:deep-link', listener)
+    return () => ipcRenderer.removeListener('daedalus:deep-link', listener)
   },
-  signalDeepLinkReady: () => ipcRenderer.invoke('hermes:deep-link-ready'),
+  signalDeepLinkReady: () => ipcRenderer.invoke('daedalus:deep-link-ready'),
   onWindowStateChanged: callback => {
     const listener = (_event, payload) => callback(payload)
-    ipcRenderer.on('hermes:window-state-changed', listener)
-    return () => ipcRenderer.removeListener('hermes:window-state-changed', listener)
+    ipcRenderer.on('daedalus:window-state-changed', listener)
+    return () => ipcRenderer.removeListener('daedalus:window-state-changed', listener)
   },
   onFocusSession: callback => {
     const listener = (_event, sessionId) => callback(sessionId)
-    ipcRenderer.on('hermes:focus-session', listener)
-    return () => ipcRenderer.removeListener('hermes:focus-session', listener)
+    ipcRenderer.on('daedalus:focus-session', listener)
+    return () => ipcRenderer.removeListener('daedalus:focus-session', listener)
   },
   onNotificationAction: callback => {
     const listener = (_event, payload) => callback(payload)
-    ipcRenderer.on('hermes:notification-action', listener)
-    return () => ipcRenderer.removeListener('hermes:notification-action', listener)
+    ipcRenderer.on('daedalus:notification-action', listener)
+    return () => ipcRenderer.removeListener('daedalus:notification-action', listener)
   },
   onPreviewFileChanged: callback => {
     const listener = (_event, payload) => callback(payload)
-    ipcRenderer.on('hermes:preview-file-changed', listener)
-    return () => ipcRenderer.removeListener('hermes:preview-file-changed', listener)
+    ipcRenderer.on('daedalus:preview-file-changed', listener)
+    return () => ipcRenderer.removeListener('daedalus:preview-file-changed', listener)
   },
   onBackendExit: callback => {
     const listener = (_event, payload) => callback(payload)
-    ipcRenderer.on('hermes:backend-exit', listener)
-    return () => ipcRenderer.removeListener('hermes:backend-exit', listener)
+    ipcRenderer.on('daedalus:backend-exit', listener)
+    return () => ipcRenderer.removeListener('daedalus:backend-exit', listener)
   },
   onPowerResume: callback => {
     const listener = () => callback()
-    ipcRenderer.on('hermes:power-resume', listener)
-    return () => ipcRenderer.removeListener('hermes:power-resume', listener)
+    ipcRenderer.on('daedalus:power-resume', listener)
+    return () => ipcRenderer.removeListener('daedalus:power-resume', listener)
   },
   onBootProgress: callback => {
     const listener = (_event, payload) => callback(payload)
-    ipcRenderer.on('hermes:boot-progress', listener)
-    return () => ipcRenderer.removeListener('hermes:boot-progress', listener)
+    ipcRenderer.on('daedalus:boot-progress', listener)
+    return () => ipcRenderer.removeListener('daedalus:boot-progress', listener)
   },
   // First-launch bootstrap progress -- emitted by the install.ps1 stage
   // runner in main.cjs (apps/desktop/electron/bootstrap-runner.cjs).
   // Renderer's install overlay subscribes to live events and queries the
   // current snapshot via getBootstrapState() to recover after a devtools
   // reload mid-bootstrap.
-  getBootstrapState: () => ipcRenderer.invoke('hermes:bootstrap:get'),
-  resetBootstrap: () => ipcRenderer.invoke('hermes:bootstrap:reset'),
-  repairBootstrap: () => ipcRenderer.invoke('hermes:bootstrap:repair'),
-  cancelBootstrap: () => ipcRenderer.invoke('hermes:bootstrap:cancel'),
+  getBootstrapState: () => ipcRenderer.invoke('daedalus:bootstrap:get'),
+  resetBootstrap: () => ipcRenderer.invoke('daedalus:bootstrap:reset'),
+  repairBootstrap: () => ipcRenderer.invoke('daedalus:bootstrap:repair'),
+  cancelBootstrap: () => ipcRenderer.invoke('daedalus:bootstrap:cancel'),
   onBootstrapEvent: callback => {
     const listener = (_event, payload) => callback(payload)
-    ipcRenderer.on('hermes:bootstrap:event', listener)
-    return () => ipcRenderer.removeListener('hermes:bootstrap:event', listener)
+    ipcRenderer.on('daedalus:bootstrap:event', listener)
+    return () => ipcRenderer.removeListener('daedalus:bootstrap:event', listener)
   },
-  getVersion: () => ipcRenderer.invoke('hermes:version'),
+  getVersion: () => ipcRenderer.invoke('daedalus:version'),
   uninstall: {
-    summary: () => ipcRenderer.invoke('hermes:uninstall:summary'),
-    run: mode => ipcRenderer.invoke('hermes:uninstall:run', { mode })
+    summary: () => ipcRenderer.invoke('daedalus:uninstall:summary'),
+    run: mode => ipcRenderer.invoke('daedalus:uninstall:run', { mode })
   },
   updates: {
-    check: () => ipcRenderer.invoke('hermes:updates:check'),
-    apply: opts => ipcRenderer.invoke('hermes:updates:apply', opts),
-    getBranch: () => ipcRenderer.invoke('hermes:updates:branch:get'),
-    setBranch: name => ipcRenderer.invoke('hermes:updates:branch:set', name),
+    check: () => ipcRenderer.invoke('daedalus:updates:check'),
+    apply: opts => ipcRenderer.invoke('daedalus:updates:apply', opts),
+    getBranch: () => ipcRenderer.invoke('daedalus:updates:branch:get'),
+    setBranch: name => ipcRenderer.invoke('daedalus:updates:branch:set', name),
     onProgress: callback => {
       const listener = (_event, payload) => callback(payload)
-      ipcRenderer.on('hermes:updates:progress', listener)
-      return () => ipcRenderer.removeListener('hermes:updates:progress', listener)
+      ipcRenderer.on('daedalus:updates:progress', listener)
+      return () => ipcRenderer.removeListener('daedalus:updates:progress', listener)
     }
   },
   themes: {
-    fetchMarketplace: id => ipcRenderer.invoke('hermes:vscode-theme:fetch', id),
-    searchMarketplace: query => ipcRenderer.invoke('hermes:vscode-theme:search', query)
+    fetchMarketplace: id => ipcRenderer.invoke('daedalus:vscode-theme:fetch', id),
+    searchMarketplace: query => ipcRenderer.invoke('daedalus:vscode-theme:search', query)
   }
 })

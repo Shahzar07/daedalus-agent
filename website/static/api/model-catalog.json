@@ -2,8 +2,8 @@
   "version": 1,
   "updated_at": "2026-06-13T08:41:46Z",
   "metadata": {
-    "source": "hermes-agent repo",
-    "docs": "https://hermes-agent.nousresearch.com/docs/reference/model-catalog"
+    "source": "daedalus-agent repo",
+    "docs": "https://shahzar07.github.io/daedalus-agent/docs/reference/model-catalog"
   },
   "providers": {
     "openrouter": {

@@ -1,0 +1,25 @@
+Daedalus Agent
+==============
+
+Daedalus Agent is a rebrand/derivative work of "Hermes Agent", originally
+created by Nous Research:
+
+    https://github.com/NousResearch/hermes-agent
+
+The original work is licensed under the MIT License, Copyright (c) 2025
+Nous Research. That copyright notice is retained in the LICENSE file as
+required by the MIT License.
+
+This fork renames the product and its identifiers from "Hermes" to
+"Daedalus". It is an independent project and is not affiliated with,
+sponsored by, or endorsed by Nous Research.
+
+Preserved upstream names
+------------------------
+References to the Nous "Hermes" large language models (e.g. Hermes-3,
+Hermes-4 and their HuggingFace repositories/datasets under the NousResearch
+organization) are intentionally kept under their original names so that
+model selection and dataset references continue to work. These names refer
+to Nous Research's models/datasets, not to this agent.
+
+Third-party components retain their own licenses and copyrights.

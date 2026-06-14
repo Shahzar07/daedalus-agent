@@ -3822,7 +3822,7 @@ To share your model, we’ll push it to the Hugging Face Hub using the `push_to_
 ```python
 # Push to Hugging Face Hub (requires a token)
 model.push_to_hub_merged(
-    "your-username/model-name", tokenizer, save_method="merged_16bit", token="your-token"
+    "Shahzar07/model-name", tokenizer, save_method="merged_16bit", token="your-token"
 )
 ```
 
@@ -3832,7 +3832,7 @@ Unsloth also supports saving in **GGUF format**, making it compatible with **lla
 
 ```python
 model.push_to_hub_gguf(
-    "your-username/model-name",
+    "Shahzar07/model-name",
     tokenizer,
     quantization_method=["q4_k_m", "q8_0", "q5_k_m"],
     token="your-token",

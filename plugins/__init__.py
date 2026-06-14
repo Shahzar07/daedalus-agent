@@ -1,1 +1,1 @@
-# Hermes plugins package
+# Daedalus plugins package
