@@ -1,0 +1,67 @@
+name: Deploy Docs to GitHub Pages
+
+# Builds the Docusaurus site in website/ and deploys it to GitHub Pages at
+# https://shahzar07.github.io/daedalus-agent/docs/ (baseUrl '/daedalus-agent/docs/').
+# The built site is staged under a docs/ subfolder so the URL path matches.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+      - 'skills/**'
+      - 'optional-skills/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install website dependencies
+        working-directory: website
+        run: npm ci
+      - name: Generate skill docs
+        run: |
+          python -m pip install ascii-guard==2.3.0 pyyaml==6.0.3
+          python3 website/scripts/extract-skills.py
+          python3 website/scripts/generate-skill-docs.py
+      - name: Build Docusaurus
+        working-directory: website
+        run: npm run build
+      - name: Stage site under /docs path
+        run: |
+          mkdir -p _site/docs
+          cp -r website/build/. _site/docs/
+          printf '<!doctype html><meta http-equiv="refresh" content="0; url=./docs/">' > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

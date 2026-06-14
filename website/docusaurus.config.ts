@@ -7,10 +7,10 @@ const config: Config = {
   tagline: 'The self-improving AI agent',
   favicon: 'img/favicon.ico',
 
-  url: 'https://shahzar07.github.io/daedalus-agent',
-  baseUrl: '/docs/',
+  url: 'https://shahzar07.github.io',
+  baseUrl: '/daedalus-agent/docs/',
 
-  organizationName: 'NousResearch',
+  organizationName: 'Shahzar07',
   projectName: 'daedalus-agent',
 
   onBrokenLinks: 'warn',
